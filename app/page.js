@@ -1,18 +1,27 @@
 import * as React from "react";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
+import Link from "next/link";
 
-export default function BoxBasic() {
+export default function AppLayout({ children }) {
   return (
     <main>
-      <Box component="section" className="border border-gray-800 m-5 text-center">
-        <h1 className="text-3xl text-violet-950">Stock Management v1.0</h1>
-        <ul>
-          <li><a href="/product">Products</a></li>
-          <li><a href="/category">Category</a></li>
-        </ul>
+      {/* Header */}
+      <Box component="section" className="border-b border-gray-300 p-5 text-center bg-gray-50">
+        <h1 className="text-2xl font-bold text-purple-700">Customer Management</h1>
         
+        {/* Navigation */}
+        <nav className="mt-3 flex justify-center space-x-6">
+          <Link href="/customers" className="text-blue-600 hover:underline">
+            Customers
+          </Link>
+          <Link href="/customers/new" className="text-green-600 hover:underline">
+            Add New
+          </Link>
+        </nav>
       </Box>
+
+      {/* Page Content */}
+      <div className="p-6">{children}</div>
     </main>
   );
 }
